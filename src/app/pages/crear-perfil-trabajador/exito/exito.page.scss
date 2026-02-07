@@ -1,0 +1,266 @@
+.exito-content {
+    --background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  }
+  
+  .container {
+    padding: 20px;
+    max-width: 100%;
+    margin: 0 auto;
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+  }
+  
+  .success-content {
+    width: 100%;
+    text-align: center;
+    padding: 20px 0;
+  }
+  
+  // Icono de éxito
+  .success-icon {
+    margin-bottom: 30px;
+    
+    ion-icon {
+      font-size: 120px;
+      animation: successPulse 2s ease-in-out infinite;
+    }
+  }
+  
+  @keyframes successPulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
+  
+  // Título
+  .success-title {
+    margin-bottom: 20px;
+    
+    h1 {
+      color: #333;
+      font-size: 28px;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.2;
+    }
+  }
+  
+  // Mensaje
+  .success-message {
+    margin-bottom: 30px;
+    
+    p {
+      color: #666;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0 auto;
+      max-width: 300px;
+    }
+  }
+  
+  // Tarjeta destacada
+  .highlight-card {
+    margin-bottom: 25px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #e8f5e8, #f0f8f0);
+    border: 2px solid #d4edda;
+    box-shadow: 0 4px 12px rgba(15, 157, 88, 0.1);
+    
+    ion-card-content {
+      padding: 20px;
+    }
+  }
+  
+  .highlight-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    
+    ion-icon {
+      font-size: 24px;
+    }
+    
+    h3 {
+      color: #0f9d58;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+  }
+  
+  .next-steps-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 15px;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+      
+      ion-icon {
+        font-size: 18px;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+      
+      span {
+        color: #333;
+        font-size: 15px;
+        line-height: 1.4;
+        font-weight: 500;
+      }
+    }
+  }
+  
+  // Resumen del perfil
+  .profile-summary {
+    margin-bottom: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    
+    ion-card-header {
+      padding-bottom: 10px;
+      
+      ion-card-title {
+        color: #333;
+        font-size: 18px;
+        font-weight: 700;
+        text-align: center;
+      }
+    }
+    
+    ion-card-content {
+      padding-top: 10px;
+    }
+  }
+  
+  .summary-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 8px 0;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+    
+    ion-icon {
+      font-size: 20px;
+      min-width: 24px;
+    }
+    
+    span {
+      color: #333;
+      font-size: 16px;
+      font-weight: 500;
+      text-align: left;
+    }
+  }
+  
+  // Botones de acción
+  .action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 40px;
+  }
+  
+  ion-button {
+    --border-radius: 25px;
+    height: 55px;
+    font-weight: 700;
+    font-size: 16px;
+    
+    &[color="warning"] {
+      --background: linear-gradient(135deg, #ffd700, #ffc107);
+      --color: #333;
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+      
+      &:hover {
+        --background: linear-gradient(135deg, #e6c200, #e6b800);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(255, 215, 0, 0.4);
+      }
+    }
+    
+    &[fill="outline"] {
+      --border-color: #e0e0e0;
+      --color: #666;
+      --border-width: 2px;
+      
+      &:hover {
+        --border-color: #ffd700;
+        --color: #333;
+        transform: translateY(-1px);
+      }
+    }
+    
+    ion-icon {
+      font-size: 20px;
+    }
+  }
+  
+  // Animaciones de entrada
+  .success-content {
+    animation: slideInUp 0.8s ease-out;
+  }
+  
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  // Responsive
+  @media (max-width: 480px) {
+    .container {
+      padding: 15px;
+    }
+    
+    .success-icon ion-icon {
+      font-size: 100px;
+    }
+    
+    .success-title h1 {
+      font-size: 24px;
+    }
+    
+    .success-message p {
+      font-size: 15px;
+    }
+    
+    .highlight-card,
+    .profile-summary {
+      margin-left: -5px;
+      margin-right: -5px;
+    }
+  }
+  
+  @media (min-width: 768px) {
+    .container {
+      max-width: 500px;
+    }
+    
+    .success-message p {
+      max-width: 400px;
+    }
+  }

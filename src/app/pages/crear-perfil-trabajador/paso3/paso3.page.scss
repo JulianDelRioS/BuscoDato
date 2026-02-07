@@ -1,0 +1,176 @@
+.progress-container {
+    padding: 16px;
+    background-color: var(--ion-color-light);
+    
+    .step-indicator {
+      text-align: center;
+      margin: 8px 0 0 0;
+      color: var(--ion-color-medium);
+      font-size: 14px;
+    }
+  }
+  
+  .content-container {
+    padding: 20px;
+    
+    h2 {
+      color: var(--ion-color-dark);
+      margin-bottom: 24px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+  }
+  
+  .form-item {
+    margin-bottom: 20px;
+    --border-radius: 8px;
+    --border-color: var(--ion-color-light-shade);
+    
+    ion-label {
+      font-weight: 600;
+      color: var(--ion-color-dark);
+      margin-bottom: 8px;
+    }
+    
+    ion-input {
+      --padding-start: 12px;
+      --padding-end: 12px;
+    }
+  }
+  
+  .price-section {
+    .price-input-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      border: 2px solid var(--ion-color-light-shade);
+      border-radius: 8px;
+      background-color: var(--ion-background);
+      
+      .currency-symbol {
+        font-size: 18px;
+        font-weight: bold;
+        color: var(--ion-color-warning);
+        min-width: 20px;
+      }
+      
+      ion-input {
+        flex: 1;
+        --padding-start: 0;
+        --padding-end: 0;
+        border: none;
+        
+        input {
+          text-align: center;
+          font-weight: 600;
+        }
+      }
+      
+      .price-unit {
+        color: var(--ion-color-medium);
+        font-size: 14px;
+        min-width: 40px;
+        text-align: right;
+      }
+      
+      &:focus-within {
+        border-color: var(--ion-color-warning);
+        box-shadow: 0 0 0 3px rgba(var(--ion-color-warning-rgb), 0.1);
+      }
+    }
+  }
+  
+  .schedule-section {
+    margin: 32px 0;
+    
+    .section-label {
+      display: block;
+      font-weight: 600;
+      color: var(--ion-color-dark);
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+    
+    .time-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      
+      .time-input-group {
+        display: flex;
+        flex-direction: column;
+        
+        ion-label {
+          font-size: 14px;
+          color: var(--ion-color-medium);
+          margin-bottom: 8px;
+          font-weight: 500;
+        }
+        
+        .time-picker {
+          --background: var(--ion-background);
+          --color: var(--ion-color-dark);
+          border: 2px solid var(--ion-color-light-shade);
+          border-radius: 8px;
+          padding: 12px;
+          text-align: center;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          
+          &:hover {
+            border-color: var(--ion-color-warning);
+          }
+          
+          &:focus {
+            border-color: var(--ion-color-warning);
+            box-shadow: 0 0 0 3px rgba(var(--ion-color-warning-rgb), 0.1);
+          }
+        }
+      }
+    }
+  }
+  
+  .button-container {
+    margin-top: 32px;
+    padding-bottom: 20px;
+    
+    .continue-button {
+      --border-radius: 25px;
+      font-weight: bold;
+      height: 50px;
+      margin-bottom: 12px;
+    }
+    
+    .back-button {
+      --border-radius: 25px;
+      height: 50px;
+      --border-width: 2px;
+    }
+  }
+  
+  // Responsive design
+  @media (max-width: 480px) {
+    .content-container {
+      padding: 16px;
+    }
+    
+    .schedule-section .time-inputs {
+      gap: 12px;
+    }
+    
+    .price-section .price-input-container {
+      padding: 10px;
+      
+      .currency-symbol {
+        font-size: 16px;
+      }
+    }
+  }
+  
+  // Estado readonly
+  ion-input[readonly] {
+    --background: var(--ion-color-light);
+    opacity: 0.7;
+  }

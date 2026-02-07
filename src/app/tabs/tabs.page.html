@@ -1,0 +1,26 @@
+<ion-tabs>
+
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button tab="inicio" href="/tabs/inicio">
+      <ion-icon aria-hidden="true" name="home"></ion-icon>
+      <ion-label>Inicio</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="favoritos" href="/tabs/favoritos">
+      <ion-icon aria-hidden="true" name="heart"></ion-icon>
+      <ion-label>Favoritos</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="resenas" href="/tabs/resenas" *ngIf="esTrabajador">
+      <ion-icon aria-hidden="true" name="chatbubble-ellipses"></ion-icon>
+      <ion-label>Reseñas</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="perfil" href="/tabs/perfil">
+      <ion-icon aria-hidden="true" name="person"></ion-icon>
+      <ion-label>Perfil</ion-label>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+
+</ion-tabs>

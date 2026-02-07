@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar color="primary" >
+    <ion-title style="text-align: center; color: black;">BuscoDato</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+    <ion-title class="ion-margin" style="text-align: center;">Iniciar sesión</ion-title>
+
+    <ion-input label="Email" label-placement="floating" type="email" formControlName="email" errorText="Ingresa un correo válido"></ion-input>
+
+
+    <ion-input label="Contraseña" label-placement="floating" type="password" formControlName="password" errorText="La contraseña debe tener al menos 6 caracteres"></ion-input>
+
+
+    <ion-text color="danger" *ngIf="errorMessage">
+      <p>{{ errorMessage }}</p>
+    </ion-text>
+
+
+    <ion-button expand="full" type="submit" [disabled]="loginForm.invalid || isLoading" color="warning">
+      <ion-spinner *ngIf="isLoading"></ion-spinner>
+      <span *ngIf="!isLoading">Ingresar</span>
+    </ion-button>
+
+    <ion-button fill="clear" color="secondary" routerLink="/auth/register">Crear cuenta</ion-button>
+  </form>
+</ion-content>

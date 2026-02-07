@@ -1,0 +1,83 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button (click)="goBack()" defaultHref="/nuevo-perfil/paso2"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear Perfil Trabajador</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="progress-container">
+    <ion-progress-bar value="0.75" color="warning"></ion-progress-bar>
+    <p class="step-indicator">Paso 3 de 4</p>
+  </div>
+
+  <div class="content-container">
+    <h2>Precio y Disponibilidad</h2>
+
+    <div class="price-section">
+      <ion-item class="form-item">
+        <ion-label position="stacked">Precio por hora *</ion-label>
+        <div class="price-input-container">
+          <span class="currency-symbol">$</span>
+          <ion-input 
+            [(ngModel)]="profile.precio_hora"
+            type="number"
+            placeholder="12000"
+            (ionInput)="formatPrice($event)">
+          </ion-input>
+          <span class="price-unit">/ hora</span>
+        </div>
+      </ion-item>
+    </div>
+
+    <ion-item class="form-item">
+      <ion-label position="stacked">Zona de trabajo *</ion-label>
+      <ion-input 
+        [(ngModel)]="profile.ubicacion"
+        placeholder="Ej: San Miguel y comunas cercanas">
+      </ion-input>
+    </ion-item>
+
+    <ion-item class="form-item">
+      <ion-label position="stacked">Radio de atención (km) *</ion-label>
+      <ion-input 
+        [(ngModel)]="profile.radio_atencion_km"
+        type="number"
+        placeholder="10">
+      </ion-input>
+    </ion-item>
+
+ 
+
+    <ion-item class="form-item">
+      <ion-label position="stacked">Días disponibles</ion-label>
+      <ion-input 
+        [(ngModel)]="profile.disponibilidad"
+        placeholder="Lunes a Sábado">
+      </ion-input>
+    </ion-item>
+
+    <div class="button-container">
+      <ion-button 
+        expand="block" 
+        color="warning" 
+        size="large"
+        (click)="continue()"
+        class="continue-button">
+        Continuar
+      </ion-button>
+      
+      <ion-button 
+        expand="block" 
+        fill="outline" 
+        color="medium" 
+        size="large"
+        (click)="goBack()"
+        class="back-button">
+        Atrás
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

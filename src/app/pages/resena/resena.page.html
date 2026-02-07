@@ -1,0 +1,54 @@
+<ion-header [translucent]="true" color="primary">
+  <ion-toolbar color="primary" class="ion-text-center">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Dejar reseña</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding reseña-content">
+
+<ion-card class="reseña-card">
+  <div class="info-reseña">
+    <div class="profile-avatar">
+      <ion-icon name="man"></ion-icon>
+    </div>
+    <div class="texto-reseña">
+      <ion-card-title>{{this.trabajador?.nombre}}</ion-card-title>
+      <div class="badge-oficio">{{this.categoria}}</div>
+    </div>
+  </div>
+</ion-card>
+
+  <h2 class="ion-text-center pregunta">¿Cómo calificarías tu experiencia?</h2>
+
+  <div class="ion-text-center estrellas">
+    <ion-icon
+      *ngFor="let star of stars; let i = index"
+      [name]="i < selectedRating ? 'star' : 'star-outline'"
+      [color]="i < selectedRating ? 'warning' : 'medium'"
+      size="large"
+      (click)="setRating(i + 1)">
+    </ion-icon>
+    <p>{{ selectedRating }} de 5 - {{ ratingText[selectedRating - 1] }}</p>
+  </div>
+
+  <ion-label class="experiencia-label">Comparte tu experiencia (opcional)</ion-label>
+  <ion-item lines="none">
+    <ion-textarea 
+      class="textarea-opinion" 
+      placeholder="Escribe tu opinión aquí..."
+      [(ngModel)]="comentario">
+    </ion-textarea>
+  </ion-item>
+
+  <ion-button 
+    expand="block" 
+    color="warning" 
+    class="btn-enviar"
+    (click)="enviarResena()">
+    Enviar reseña
+  </ion-button>
+
+</ion-content>

@@ -1,0 +1,163 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button (click)="volver()" defaultHref="/tabs/perfil"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Editar Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  
+  <!-- Información Personal -->
+  <div class="section">
+    <h2 class="section-title">Información Personal</h2>
+    
+    <ion-item class="form-item">
+      <ion-label position="stacked">Nombre completo</ion-label>
+      <ion-input 
+        [value]="perfil?.nombre" 
+        readonly="true"
+        class="disabled-input">
+      </ion-input>
+      <ion-note slot="helper" class="disabled-note">
+        El nombre no puede ser modificado
+      </ion-note>
+    </ion-item>
+
+    <ion-item class="form-item">
+      <ion-label position="stacked">Teléfono/WhatsApp</ion-label>
+      <ion-input 
+        [value] ="perfil?.whatsapp"
+        type="tel" 
+        placeholder="+56 9 1234 5678"
+        (ionInput)="marcarCambios()">
+      </ion-input>
+    </ion-item>
+
+    <!-- <div class="photo-section">
+      <ion-label class="form-label">Foto de perfil</ion-label>
+      <div class="photo-container">
+        <div class="current-photo">
+          <span class="photo-icon">{{ obtenerIconoCategoria() }}</span>
+        </div>
+        <ion-button 
+          fill="outline" 
+          color="warning" 
+          size="small"
+          (click)="cambiarFoto()"
+          class="change-photo-btn">
+          Cambiar Foto
+        </ion-button>
+      </div>
+    </div> -->
+
+    <ion-item class="form-item">
+      <ion-label position="stacked">Descripción personal</ion-label>
+      <ion-textarea 
+        [value]="perfil?.descripcion"
+        placeholder="Cuéntanos sobre tu experiencia y habilidades..."
+        rows="4"
+        (ionInput)="marcarCambios()">
+      </ion-textarea>
+    </ion-item>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- Servicio -->
+  <div class="section">
+    <h2 class="section-title">Servicio</h2>
+    
+    <div class="form-group">
+      <ion-label class="form-label">Categoría de servicio</ion-label>
+      <div class="category-grid">
+        <div 
+          *ngFor="let category of categorias"
+          class="category-option"
+          [class.selected]="selectedCategory?.id_categoria === category.id_categoria"
+          (click)="selectCategory(category)">
+          <div class="category-icon">
+            <ion-icon [name]="category.icono"></ion-icon>
+          </div>
+          <div class="category-name">{{ category.nombre }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- Precio y Disponibilidad -->
+  <div class="section">
+    <h2 class="section-title">Precio y Disponibilidad</h2>
+    
+    <div class="form-group">
+      <ion-label class="form-label">Precio por hora</ion-label>
+      <div class="price-input-container">
+        <span class="currency-symbol">$</span>
+        <ion-input 
+          [value]="perfil?.precio_hora"
+          type="number" 
+          placeholder="12000"
+          class="price-input"
+          (ionInput)="marcarCambios()">
+        </ion-input>
+        <span class="price-unit">/ hora</span>
+      </div>
+    </div>
+
+    <ion-item class="form-item">
+      <ion-label position="stacked">Zona de trabajo</ion-label>
+      <ion-input 
+        [value]="perfil?.ubicacion"
+        placeholder="Ej: San Miguel y comunas cercanas"
+        (ionInput)="marcarCambios()">
+      </ion-input>
+    </ion-item>
+
+    <ion-item class="form-item">
+      <ion-label position="stacked">Radio de atención (km)</ion-label>
+      <ion-input 
+        [value]="perfil?.radio_atencion_km"
+        type="number" 
+        placeholder="10"
+        (ionInput)="marcarCambios()">
+      </ion-input>
+    </ion-item>
+
+    <ion-item class="form-item">
+      <ion-label position="stacked">Días disponibles</ion-label>
+      <ion-input 
+        [value]="perfil?.disponibilidad"
+        placeholder="Lunes a sábado"
+        (ionInput)="marcarCambios()">
+      </ion-input>
+    </ion-item>
+  </div>
+
+  <!-- Botones de acción -->
+  <div class="action-buttons">
+    <ion-button 
+      expand="block" 
+      color="warning" 
+      size="large"
+      (click)="guardarCambios()"
+      class="save-button">
+      <ion-icon name="checkmark" slot="start"></ion-icon>
+      Guardar Cambios
+    </ion-button>
+
+    <ion-button 
+      expand="block" 
+      fill="outline" 
+      color="medium" 
+      size="large"
+      (click)="cancelar()"
+      class="cancel-button">
+      <ion-icon name="close" slot="start"></ion-icon>
+      Cancelar
+    </ion-button>
+  </div>
+
+</ion-content>

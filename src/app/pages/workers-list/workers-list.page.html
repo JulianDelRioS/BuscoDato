@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">{{ nombreCategoria }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Search Bar -->
+  <div class="ion-padding-horizontal ion-padding-top">
+    <ion-searchbar placeholder="Buscar..." class="custom-searchbar"></ion-searchbar>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-container ion-padding-horizontal">
+    <ion-chip
+      *ngFor="let filter of filters"
+      [class.active]="activeFilter === filter"
+      (click)="setFilter(filter)">
+      <ion-label>{{ filter }}</ion-label>
+    </ion-chip>
+  </div>
+
+  <!-- Providers List -->
+  <div class="providers-list ion-padding-horizontal">
+    <ion-card class="provider-card" *ngFor="let trabajador of trabajadores" (click)="navigate(trabajador.id_trabajador)" [button]="true">
+      <ion-card-content>
+        <div class="provider-info">
+          <div class="provider-avatar">
+            <ion-icon [name]="'man' === 'man' ? 'man' : 'woman'"></ion-icon>
+          </div>
+          <div class="provider-details">
+            <h3>{{ trabajador.nombre }}</h3>
+            <div class="rating">
+              <ng-container *ngFor="let i of [1, 2, 3, 4, 5]">
+                <ion-icon name="star" *ngIf="i <= trabajador.calificacion" class="filled"></ion-icon>
+                <ion-icon name="star-half" *ngIf="i - 0.5 == trabajador.calificacion" class="filled"></ion-icon>
+                <ion-icon name="star-outline" *ngIf="i > trabajador.calificacion && i - 0.5 != trabajador.calificacion"></ion-icon>
+              </ng-container>
+              <span>{{ trabajador.calificacion }}</span>
+            </div>
+            <p>{{ '10m'}}</p>
+          </div>
+          <div class="provider-price">
+            <span>${{ trabajador.precio_hora }}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+

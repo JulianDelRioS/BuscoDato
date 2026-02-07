@@ -1,0 +1,64 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button (click)="goBack()" defaultHref="/nuevo-perfil/paso1"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear Perfil Trabajador</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="progress-container">
+    <ion-progress-bar value="0.5" color="warning"></ion-progress-bar>
+    <p class="step-indicator">Paso 2 de 4</p>
+  </div>
+
+  <div class="content-container">
+    <h2>¿Qué servicio ofreces?</h2>
+    <p class="subtitle">Selecciona tu categoría principal</p>
+
+    <div class="category-grid">
+      <div 
+        *ngFor="let category of categories"
+        class="category-option"
+        [class.selected]="selectedCategory?.id_categoria === category.id_categoria"
+        (click)="selectCategory(category)">
+        <div class="category-icon">
+          <ion-icon [name]="category.icono"></ion-icon>
+        </div>
+        <div class="category-name">{{ category.nombre }}</div>
+      </div>
+    </div>
+
+<!--     
+    <ion-item class="form-item services-item">
+      <ion-label position="stacked">Servicios específicos que ofreces *</ion-label>
+      <ion-textarea 
+        [(ngModel)]="profile.specificServices"
+        rows="4"
+        placeholder="Ej: Reparación de llaves, instalación de cañerías, destape de desagües...">
+      </ion-textarea>
+    </ion-item> -->
+
+    <div class="button-container">
+      <ion-button 
+        expand="block" 
+        color="warning" 
+        size="large"
+        (click)="continue()"
+        class="continue-button">
+        Continuar
+      </ion-button>
+      
+      <ion-button 
+        expand="block" 
+        fill="outline" 
+        color="medium" 
+        size="large"
+        (click)="goBack()"
+        class="back-button">
+        Atrás
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

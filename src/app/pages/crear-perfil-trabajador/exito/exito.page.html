@@ -1,0 +1,99 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="warning">
+    <ion-title>¡Perfil Creado!</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="exito-content">
+  <div class="container">
+    <div class="success-content">
+      <!-- Icono de éxito -->
+      <div class="success-icon">
+        <ion-icon name="checkmark-circle" color="success"></ion-icon>
+      </div>
+
+      <!-- Título y mensaje -->
+      <div class="success-title">
+        <h1>¡Perfil creado exitosamente!</h1>
+      </div>
+
+      <div class="success-message">
+        <p>
+          Tu perfil de trabajador ha sido creado y está listo para recibir clientes. 
+          Los usuarios podrán encontrarte cuando busquen servicios de <strong>{{ getCategoryName() }}</strong> en tu zona.
+        </p>
+      </div>
+
+      <!-- Información destacada -->
+      <ion-card class="highlight-card">
+        <ion-card-content>
+          <div class="highlight-header">
+            <ion-icon name="trending-up" color="success"></ion-icon>
+            <h3>Próximos pasos:</h3>
+          </div>
+          <ul class="next-steps-list">
+            <li>
+              <ion-icon name="notifications" color="primary"></ion-icon>
+              <span>Espera a recibir tus primeros contactos</span>
+            </li>
+            <li>
+              <ion-icon name="star" color="warning"></ion-icon>
+              <span>Ofrece un excelente servicio para obtener reseñas positivas</span>
+            </li>
+          </ul>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Resumen del perfil creado -->
+      <ion-card class="profile-summary">
+        <ion-card-header>
+          <ion-card-title>Tu nuevo perfil:</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="summary-item">
+            <ion-icon name="person" color="medium"></ion-icon>
+            <span>{{ profile?.nombre }}</span>
+          </div>
+          <div class="summary-item">
+            <ion-icon name="construct" color="warning"></ion-icon>
+            <span>{{ getCategoryName() }}</span>
+          </div>
+          <div class="summary-item">
+            <ion-icon name="cash" color="success"></ion-icon>
+            <span>${{ profile?.precio_hora }} por hora</span>
+          </div>
+          <div class="summary-item">
+            <ion-icon name="location" color="primary"></ion-icon>
+            <span>{{ profile?.ubicacion }}</span>
+          </div>
+          <div class="summary-item" *ngIf="profile?.whatsapp">
+            <ion-icon name="logo-whatsapp" color="success"></ion-icon>
+            <span>{{ profile?.whatsapp }}</span>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Botones de acción -->
+      <div class="action-buttons">
+        <ion-button 
+          expand="block" 
+          size="large" 
+          color="warning"
+          (click)="viewWorkerProfile()">
+          <ion-icon name="eye" slot="start"></ion-icon>
+          Ver Mi Perfil de Trabajador
+        </ion-button>
+        
+        <ion-button 
+          expand="block" 
+          size="large" 
+          fill="outline" 
+          color="medium"
+          (click)="goToHome()">
+          <ion-icon name="home" slot="start"></ion-icon>
+          Volver al Inicio
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

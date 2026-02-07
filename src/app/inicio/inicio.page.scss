@@ -1,0 +1,114 @@
+
+
+  
+  /* Search Bar */
+  .custom-searchbar {
+    --background: #ffffff;
+    --border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  
+  /* Section Titles */
+  .section-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 0 12px 0;
+    color: #333;
+  }
+  
+  /* Categories Grid */
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  
+  .category-card {
+    background-color: #fff9e6;
+    margin: 0;
+    border-radius: 12px;
+    
+    ion-card-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .category-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    
+    p {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+    }
+  }
+  
+  /* Provider Cards */
+  .provider-card {
+    margin-bottom: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+  }
+  
+  .provider-info {
+    display: flex;
+    align-items: center;
+  }
+  
+  .provider-avatar {
+    width: 50px;
+    height: 50px;
+    background-color: #f0f0f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    
+    ion-icon {
+      font-size: 24px;
+      color: #666;
+    }
+  }
+  
+  .provider-details {
+    flex: 1;
+    
+    h3 {
+      margin: 0 0 4px 0;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    
+    p {
+      margin: 4px 0 0;
+      color: #666;
+      font-size: 13px;
+    }
+  }
+  
+  .rating {
+    display: flex;
+    align-items: center;
+    
+    ion-icon {
+      color: #ccc;
+      font-size: 16px;
+      margin-right: 1px;
+      
+      &.filled {
+        color: #ffcb3d; /* Color amarillo que coincide con la imagen */
+      }
+    }
+    
+    span {
+      margin-left: 4px;
+      font-weight: 500;
+      color: #666;
+    }
+  }
+  

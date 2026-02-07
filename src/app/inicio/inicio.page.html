@@ -1,0 +1,54 @@
+<ion-header [translucent]="true" color="primary">
+  <ion-toolbar color="primary" class="ion-text-center">
+    <ion-title>
+      BuscoDato
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="ion-padding-horizontal ion-margin-top">
+    <ion-searchbar placeholder="Buscar servicios..." class="custom-searchbar"></ion-searchbar>
+  </div>
+
+  <div class="ion-padding-horizontal">
+    <h2 class="section-title">Categorías</h2>
+    <div class="categories-grid">
+      <ion-card button class="category-card" *ngFor="let category of categorias" (click)="navigate(category)">
+        <ion-card-content class="ion-text-center">
+          <ion-icon [name]="category.icono" class="category-icon"></ion-icon>
+          <p>{{ category.nombre }}</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+<!-- 
+  <div class="ion-padding">
+    <h2 class="section-title">Recientes</h2>
+    <ion-card class="provider-card" *ngFor="let provider of recentProviders">
+      <ion-card-content>
+        <div class="provider-info">
+          <div class="provider-avatar">
+            <ion-icon [name]="provider.icon"></ion-icon>
+          </div>
+          <div class="provider-details">
+            <h3>{{ provider.name }}</h3>
+            <div class="rating">
+              <ng-container *ngFor="let i of [1,2,3,4,5]">
+                <ion-icon name="star" *ngIf="i <= provider.rating" class="filled"></ion-icon>
+                <ion-icon name="star-half" *ngIf="i - 0.5 == provider.rating" class="filled"></ion-icon>
+                <ion-icon name="star-outline" *ngIf="i > provider.rating && i - 0.5 != provider.rating"></ion-icon>
+              </ng-container>
+              <span>{{ provider.rating }}</span>
+            </div>
+            <p>{{ provider.distance }} · {{ provider.service }}</p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div> -->
+
+
+
+</ion-content>

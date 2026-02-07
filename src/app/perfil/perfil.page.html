@@ -1,0 +1,110 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title class="ion-text-center">Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Header del perfil del usuario -->
+  <div class="user-header">
+    <div class="user-avatar">{{ user.avatar }}</div>
+    <div class="user-info">
+      <h2>{{ perfilUsuario?.nombre }}</h2>
+      <div>{{ perfilUsuario?.email }}</div>
+      <ion-button fill="clear" size="small" class="edit-button" *ngIf="perfilUsuario?.id_trabajador" (click)="editarPerfilTrabajador()">
+        Editar perfil
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Estadísticas del usuario -->
+  <div class="stats-container">
+
+    <div class="stat-item" *ngIf="false">
+      <div class="stat-value">{{ user.stats.rating }}</div>
+      <div class="stat-label">Calificación</div>
+    </div>
+
+    <div class="stat-item">
+      <div class="stat-value">{{ user.stats.favorites }}</div>
+      <div class="stat-label">Favoritos</div>
+    </div>
+  </div>
+
+
+  <ion-card class="card-trabajador" color="warning" *ngIf="!perfilUsuario?.id_trabajador">
+    <ion-card-header>
+      <ion-card-title class="ion-text-center">🛠️</ion-card-title>
+      <ion-card-subtitle class="ion-text-center">¿Ofreces servicios?</ion-card-subtitle>
+
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-button (click)="toggleWorkerProfile()" color="dark" expand="block" shape="round">
+        Crear perfil de trabajador
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Sección de Cuenta -->
+  <ion-list-header>
+    <ion-label>Cuenta</ion-label>
+  </ion-list-header>
+
+  <ion-list lines="full">
+    <ion-item button (click)="navigateTo('info-personal/id1')">
+      <ion-icon name="person-outline" slot="start"></ion-icon>
+      <ion-label>Información personal</ion-label>
+      <ion-icon name="chevron-forward" slot="end"></ion-icon>
+    </ion-item>
+
+    <ion-item button (click)="navigateTo('seguridad')">
+      <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+      <ion-label>Seguridad</ion-label>
+      <ion-icon name="chevron-forward" slot="end"></ion-icon>
+    </ion-item>
+
+    <ion-item button (click)="navigateTo('favoritos')">
+      <ion-icon name="heart-outline" slot="start"></ion-icon>
+      <ion-label>Favoritos</ion-label>
+      <ion-icon name="chevron-forward" slot="end"></ion-icon>
+    </ion-item>
+  </ion-list>
+
+  <!-- Sección de Ajustes -->
+  <ion-list-header>
+    <ion-label>Ajustes</ion-label>
+  </ion-list-header>
+
+  <ion-list lines="full">
+    <ion-item>
+      <ion-icon name="notifications-outline" slot="start"></ion-icon>
+      <ion-label>Notificaciones</ion-label>
+      <ion-toggle [(ngModel)]="notificationsEnabled" (ionChange)="toggleNotifications()" slot="end"></ion-toggle>
+    </ion-item>
+
+    <!-- <ion-item button (click)="navigateTo('idioma')">
+      <ion-icon name="globe-outline" slot="start"></ion-icon>
+      <ion-label>Idioma</ion-label>
+      <ion-note slot="end">{{ language }}</ion-note>
+      <ion-icon name="chevron-forward" slot="end"></ion-icon>
+    </ion-item>
+
+    <ion-item button (click)="navigateTo('ayuda')">
+      <ion-icon name="help-circle-outline" slot="start"></ion-icon>
+      <ion-label>Ayuda y soporte</ion-label>
+      <ion-icon name="chevron-forward" slot="end"></ion-icon>
+    </ion-item>
+     -->
+    <ion-item button (click)="editarPerfilTrabajador()" *ngIf="perfilUsuario?.id_trabajador">
+      <ion-icon name="repeat-outline" slot="start"></ion-icon>
+      <ion-label>Editar perfil de trabajador</ion-label>
+      <ion-icon name="chevron-forward" slot="end"></ion-icon>
+    </ion-item>
+  </ion-list>
+
+  <!-- Botón de cerrar sesión -->
+  <ion-button expand="block" color="danger" class="logout-button" (click)="logout()">
+    Cerrar sesión
+  </ion-button>
+</ion-content>

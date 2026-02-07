@@ -1,0 +1,303 @@
+// Variables de colores para mantener consistencia
+:root {
+  --warning-color: #FFD700;
+  --warning-darker: #E6C200;
+  --text-primary: #333;
+  --text-secondary: #666;
+  --text-disabled: #999;
+  --border-color: #e0e0e0;
+  --background-light: #f8f9fa;
+  --background-selected: #FFF9E0;
+}
+
+// Header personalizado
+ion-header {
+  ion-toolbar {
+    --background: var(--warning-color);
+    --color: var(--text-primary);
+    
+    ion-title {
+      font-weight: bold;
+      font-size: 18px;
+    }
+    
+    ion-back-button {
+      --color: var(--text-primary);
+    }
+  }
+}
+
+// Contenido principal
+ion-content {
+  --background: #f5f5f5;
+}
+
+// Secciones
+.section {
+  margin-bottom: 16px;
+  
+  .section-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--warning-color);
+    display: inline-block;
+  }
+}
+
+.section-divider {
+  height: 1px;
+  background-color: #f0f0f0;
+  margin: 30px 0;
+  border: none;
+}
+
+// Elementos de formulario
+.form-item {
+  margin-bottom: 20px;
+  --background: white;
+  --border-radius: 10px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  
+  ion-label {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  
+  ion-input, ion-textarea {
+    --color: var(--text-primary);
+    font-size: 16px;
+    
+    &.disabled-input {
+      --color: var(--text-secondary);
+      opacity: 0.7;
+    }
+  }
+  
+  .disabled-note {
+    font-size: 12px;
+    color: var(--text-disabled);
+    font-style: italic;
+    margin-top: 5px;
+  }
+}
+
+// Sección de foto
+.photo-section {
+  margin-bottom: 25px;
+  text-align: center;
+  
+  .form-label {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 14px;
+    text-align: left;
+  }
+  
+  .photo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .current-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    .photo-icon {
+      font-size: 32px;
+    }
+  }
+  
+  .change-photo-btn {
+    --border-width: 2px;
+    --border-color: var(--warning-color);
+    --color: var(--warning-color);
+    --border-radius: 20px;
+    height: 36px;
+    font-weight: 600;
+    font-size: 14px;
+    
+    &:hover {
+      --background: var(--warning-color);
+      --color: var(--text-primary);
+    }
+  }
+}
+
+// Grid de categorías
+.form-group {
+  margin-bottom: 25px;
+  
+  .form-label {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 14px;
+  }
+}
+
+
+// Input de precio personalizado
+.price-input-container {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  transition: border-color 0.2s ease;
+  
+  &:focus-within {
+    border-color: var(--warning-color);
+  }
+  
+  .currency-symbol {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--warning-darker);
+    margin-right: 8px;
+  }
+  
+  .price-input {
+    flex: 1;
+    --padding-start: 0;
+    --padding-end: 0;
+    --background: transparent;
+    border: none;
+    
+    &::part(native) {
+      border: none !important;
+      outline: none !important;
+    }
+  }
+  
+  .price-unit {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    margin-left: 8px;
+  }
+}
+
+// Botones de acción
+.action-buttons {
+  margin-top: 30px;
+  padding-bottom: 20px;
+  
+  .save-button {
+    --background: var(--warning-color);
+    --color: var(--text-primary);
+    --border-radius: 25px;
+    height: 52px;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 15px;
+    --box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+    
+    &:hover {
+      --background: var(--warning-darker);
+      transform: translateY(-2px);
+      --box-shadow: 0 6px 16px rgba(255, 215, 0, 0.4);
+    }
+  }
+  
+  .cancel-button {
+    --border-width: 2px;
+    --border-color: var(--border-color);
+    --color: var(--text-secondary);
+    --border-radius: 25px;
+    height: 52px;
+    font-weight: 600;
+    font-size: 16px;
+    
+    &:hover {
+      --border-color: var(--warning-color);
+      --color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+  }
+}
+
+// Responsividad para tablets
+@media (min-width: 768px) {
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .action-buttons {
+    max-width: 400px;
+    margin: 30px auto 20px;
+  }
+}
+
+
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+  
+  .category-option {
+    background-color: var(--ion-color-light-tint);
+    border: 2px solid var(--ion-color-light-shade);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    &:hover {
+      background-color: var(--ion-color-light);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    &.selected {
+      background-color: var(--ion-color-warning-tint);
+      border-color: var(--ion-color-warning);
+      box-shadow: 0 4px 12px rgba(var(--ion-color-warning-rgb), 0.3);
+      
+      .category-name {
+        color: var(--ion-color-warning-contrast);
+        font-weight: 600;
+      }
+    }
+    
+    .category-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+    
+    .category-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ion-color-dark);
+      line-height: 1.2;
+    }
+  }
+}

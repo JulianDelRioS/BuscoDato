@@ -1,0 +1,183 @@
+ion-content {
+  --background: #f5f5f5;
+}
+
+.profile-photo-section {
+  margin-bottom: 24px;
+  
+  .form-label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 12px;
+    color: var(--ion-color-dark);
+  }
+  
+  .photo-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    
+    .profile-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background-color: #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      
+      ion-icon {
+        color: #666;
+      }
+      
+      &:hover {
+        background-color: #d0d0d0;
+      }
+    }
+    
+    .change-photo-btn {
+      --border-radius: 20px;
+      --padding-start: 20px;
+      --padding-end: 20px;
+      height: 36px;
+      font-weight: 600;
+    }
+  }
+}
+
+.form-item {
+  margin-bottom: 8px;
+  --background: white;
+  --border-radius: 10px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 56px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  
+  .form-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ion-color-dark);
+  }
+  
+  ion-input,
+  ion-select {
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    
+    &.invalid {
+      --border-color: var(--ion-color-danger);
+    }
+  }
+  
+  ion-select {
+    --placeholder-color: #999;
+  }
+  
+  // Estilos específicos para input tipo date
+  ion-input[type="date"] {
+    --placeholder-color: #999;
+    
+    input {
+      color: var(--ion-color-dark);
+    }
+  }
+}
+
+.error-message {
+  font-size: 12px;
+  color: var(--ion-color-danger);
+  margin: 4px 16px 12px 16px;
+  
+  span {
+    display: block;
+  }
+}
+
+.section-divider {
+  margin: 32px 0 16px 0;
+  
+  .section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+    margin: 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ion-color-warning);
+    display: inline-block;
+  }
+}
+
+.save-button {
+  margin-top: 32px;
+  margin-bottom: 16px;
+  --border-radius: 20px;
+  height: 48px;
+  font-weight: 600;
+  
+  ion-text {
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+// Estilos específicos para el header
+ion-header {
+  ion-toolbar {
+    --color: var(--ion-color-dark);
+    
+    ion-title {
+      font-weight: 600;
+    }
+    
+    ion-back-button {
+      --color: var(--ion-color-dark);
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 480px) {
+  .profile-photo-section {
+    .photo-container {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      
+      .change-photo-btn {
+        width: 60%;
+      }
+    }
+  }
+}
+
+// Animation for form validation
+.form-item {
+  transition: all 0.3s ease;
+  
+  &:focus-within {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Custom styling for ionic components
+ion-item {
+  --border-color: transparent;
+  --inner-border-width: 0;
+  --border-width: 0;
+}
+
+ion-select {
+  --placeholder-opacity: 0.7;
+}

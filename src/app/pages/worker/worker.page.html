@@ -1,0 +1,128 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back" color="dark"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title color="dark">Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="profile-content">
+    <!-- Header del perfil -->
+    <div class="profile-header">
+      <div class="profile-avatar">
+        <ion-icon name="man"></ion-icon>
+      </div>
+      <div class="profile-info">
+        <h2>{{ trabajador?.nombre }}</h2>
+        <div class="profile-rating">
+          <span class="stars">{{ getRatingStars(trabajador?.calificacion) }}</span>
+          <span class="rating-text">{{ trabajador?.calificacion }} ({{ resenas.length }} reseñas)</span>
+        </div>
+        <ion-chip class="category-chip" color="warning" outline="true" *ngFor="let categoria of trabajador?.categorias">
+          <ion-label>{{ categoria.nombre}}</ion-label>
+        </ion-chip>
+      </div>
+
+      <div style="margin-left: auto;">
+        <ion-button 
+        (click)="toggleFavorite(trabajador?.id_trabajador)"
+        fill="clear" 
+        class="favorite-button"
+        [class.favorite-active]="isFavorite">
+        <ion-icon 
+          [name]="isFavorite ? 'heart' : 'heart-outline'"
+          slot="icon-only">
+        </ion-icon>
+      </ion-button>
+      </div>
+    </div>
+
+    <!-- Acerca de -->
+    <div class="section">
+      <h3 class="section-title">Acerca de</h3>
+      <p class="description">{{ trabajador?.descripcion }}</p>
+    </div>
+
+    <!-- Precio -->
+    <div class="section">
+      <h3 class="section-title">Precio</h3>
+      <div class="price">{{ formatPrice(trabajador?.precio_hora || '0') }}/hora</div>
+    </div>
+
+    <!-- Disponibilidad -->
+    <div class="section">
+      <h3 class="section-title">Disponibilidad</h3>
+      <p>{{ trabajador?.disponibilidad }}</p>
+    </div>
+
+    <!-- Ubicación -->
+    <div class="section">
+      <h3 class="section-title">Ubicación</h3>
+      <p>{{ trabajador?.direccion }}</p>
+    </div>
+
+    <!-- Contacto -->
+    <div class="section">
+      <h3 class="section-title">Contacto</h3>
+      <p>WhatsApp: {{ trabajador?.whatsapp }}</p>
+      <p>Email: {{ trabajador?.email }}</p>
+    </div>
+
+    <!-- Comentarios -->
+    <div class="section">
+      <div class="comments-header">
+        <h3 class="section-title">Comentarios</h3>
+        <ion-button 
+          fill="clear" 
+          size="small" 
+          color="warning"
+          (click)="leaveReview()">
+          Dejar una reseña
+        </ion-button>
+      </div>
+
+      <div class="comments-list">
+        <ion-card 
+          *ngFor="let resena of resenas" 
+          class="comment-card">
+          <ion-card-content>
+            <div class="comment-header">
+              <span class="comment-author">{{ resena.nombre_usuario }}</span>
+              <span class="comment-date">{{ resena.fecha_resena }}</span>
+            </div>
+            <div class="comment-rating">
+              {{ getRatingStars(resena.calificacion) }}
+            </div>
+            <p class="comment-text">{{ resena.comentario }}</p>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Botones de contacto fijos en la parte inferior -->
+<ion-footer>
+  <div class="contact-buttons">
+    <ion-button 
+      expand="block" 
+      fill="solid"
+      color="success"
+      (click)="openWhatsApp()">
+      <ion-icon name="logo-whatsapp" slot="start"></ion-icon>
+      WhatsApp
+    </ion-button>
+    <ion-button 
+      expand="block" 
+      fill="solid"
+      color="primary"
+      (click)="sendEmail()">
+      <ion-icon name="mail" slot="start"></ion-icon>
+      Email
+    </ion-button>
+  </div>
+</ion-footer>

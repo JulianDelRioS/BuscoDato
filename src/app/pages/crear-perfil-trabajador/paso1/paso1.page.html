@@ -1,0 +1,88 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button (click)="goBack()" defaultHref="/tabs/perfil"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear Perfil Trabajador</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="progress-container">
+    <ion-progress-bar value="0.25" color="warning"></ion-progress-bar>
+    <p class="step-indicator">Paso 1 de 4</p>
+  </div>
+
+  <div class="content-container">
+    <h2>Información Básica</h2>
+
+    <form [formGroup]="profileForm" (ngSubmit)="continue()">
+      <ion-item class="form-item" [class.ion-invalid]="emailControl.invalid && emailControl.touched">
+        <ion-label position="stacked">Email de contacto *</ion-label>
+        <ion-input 
+          formControlName="email"
+          type="email" 
+          placeholder="ejemplo@ejemplo.cl"
+          errorText="Debe ingresar un email válido">
+        </ion-input>
+
+      </ion-item>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Teléfono/WhatsApp *</ion-label>
+        <ion-input 
+          formControlName="whatsapp"
+          type="tel" 
+          placeholder="+56 9 1234 5678"
+          maxlength="12"
+          (ionInput)="onPhoneInput($event)"
+          errorText="Debe ingresar un telefono de contacto."
+          >
+        </ion-input>
+
+      </ion-item>
+
+      <div class="photo-section">
+        <ion-label>Foto de perfil</ion-label>
+        <div class="photo-upload" (click)="selectPhoto()">
+          <div *ngIf="!profilePhoto" class="upload-placeholder">
+            <ion-icon name="camera" size="large"></ion-icon>
+            <p>Sube una foto profesional</p>
+            <ion-button fill="solid" color="warning" size="small">
+              Seleccionar Foto
+            </ion-button>
+          </div>
+          <div *ngIf="profilePhoto" class="photo-preview">
+            <img [src]="profilePhoto" alt="Foto de perfil">
+            <ion-button fill="clear" size="small" (click)="selectPhoto()">
+              Cambiar foto
+            </ion-button>
+          </div>
+        </div>
+      </div>
+
+      <ion-item class="form-item">
+        <ion-label position="stacked">Descripción personal *</ion-label>
+        <ion-textarea 
+          formControlName="descripcion"
+          rows="4"
+          placeholder="Cuéntanos sobre tu experiencia y habilidades..."
+          errorText="Debe ingresar una descripción.">
+        </ion-textarea>
+
+      </ion-item>
+
+      <div class="button-container">
+        <ion-button 
+          expand="block" 
+          color="warning" 
+          size="large"
+          type="submit"
+          [disabled]="profileForm.invalid"
+          class="continue-button">
+          Continuar
+        </ion-button>
+      </div>
+    </form>
+  </div>
+</ion-content>

@@ -1,0 +1,84 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/perfil" color="dark"></ion-back-button>
+    </ion-buttons>
+    <ion-title color="dark">Información Personal</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <form [formGroup]="personalInfoForm" (ngSubmit)="saveChanges()">
+    <!-- Foto de perfil -->
+    <div class="profile-photo-section">
+      <ion-label class="form-label">Foto de perfil</ion-label>
+      <div class="photo-container">
+        <div class="profile-avatar" (click)="presentImageActionSheet()">
+          <img *ngIf="profileImage" [src]="profileImage" alt="Foto de perfil" />
+          <ion-icon *ngIf="!profileImage" name="person" size="large"></ion-icon>
+        </div>
+        <ion-button
+          fill="outline"
+          color="warning"
+          (click)="presentImageActionSheet()"
+          class="change-photo-btn">
+          Cambiar foto
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Nombre completo -->
+    <ion-item class="form-item">
+      <ion-label position="stacked" class="form-label">Nombre completo</ion-label>
+      <ion-input
+        formControlName="fullName"
+        type="text"
+        placeholder="Ingresa tu nombre completo"
+        [class.invalid]="fullName?.invalid && fullName?.touched">
+      </ion-input>
+    </ion-item>
+    <div *ngIf="fullName?.invalid && fullName?.touched" class="error-message">
+      <span *ngIf="fullName?.errors?.['required']">El nombre es requerido</span>
+      <span *ngIf="fullName?.errors?.['minlength']">El nombre debe tener al menos 2 caracteres</span>
+    </div>
+
+    <!-- Correo electrónico -->
+    <ion-item class="form-item">
+      <ion-label position="stacked" class="form-label">Correo electrónico</ion-label>
+      <ion-input
+        formControlName="email"
+        type="email"
+        placeholder="ejemplo@correo.com"
+        [class.invalid]="email?.invalid && email?.touched">
+      </ion-input>
+    </ion-item>
+    <div *ngIf="email?.invalid && email?.touched" class="error-message">
+      <span *ngIf="email?.errors?.['required']">El correo es requerido</span>
+      <span *ngIf="email?.errors?.['email']">Ingresa un correo válido</span>
+    </div>
+
+    <!-- Teléfono -->
+    <ion-item class="form-item">
+      <ion-label position="stacked" class="form-label">Teléfono</ion-label>
+      <ion-input
+        formControlName="phone"
+        type="tel"
+        placeholder="+56 9 1234 5678"
+        [class.invalid]="phone?.invalid && phone?.touched">
+      </ion-input>
+    </ion-item>
+    <div *ngIf="phone?.invalid && phone?.touched" class="error-message">
+      <span *ngIf="phone?.errors?.['required']">El teléfono es requerido</span>
+    </div>
+
+    <!-- Botón Guardar - CORREGIDO -->
+    <ion-button
+      expand="block"
+      type="submit"
+      color="warning"
+      class="save-button"
+      [disabled]="!canSave()">
+      <ion-text color="dark">Guardar cambios</ion-text>
+    </ion-button>
+  </form>
+</ion-content>

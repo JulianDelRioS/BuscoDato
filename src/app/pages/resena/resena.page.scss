@@ -1,0 +1,81 @@
+.resena-title {
+  text-align: center;
+  width: 100%;
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.reseña-card {
+  box-shadow: none;
+  background: transparent;
+  border: none;
+
+  .info-reseña {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+  }
+
+  .profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    margin-right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    flex-shrink: 0;
+  }
+
+  .avatar-circulo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #ccc; /* gris */
+  }
+
+  .texto-reseña {
+    display: flex;
+    flex-direction: column;
+  }
+
+  ion-card-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--ion-text-color, #000); // puedes ajustar este color
+    padding: 0;
+    margin-bottom: 4px;
+  }
+
+  .badge-oficio {
+    display: inline-block;
+    background-color: #fff3cd;
+    color: #f9c432;
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    border: 1px solid #ffeeba;
+    width: fit-content;
+  }
+}
+
+.experiencia-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold; /* ← esto pone el texto en negrita */
+  font-size: 16px;
+  padding-left: 8px;
+}
+
+.textarea-opinion {
+  min-height: 150px;  /* Altura mínima deseada */
+  height: 150px;       /* Altura exacta */
+  resize: none;        /* Evita que el usuario cambie el tamaño, opcional */
+  --padding-top: 10px;
+  --padding-bottom: 10px;
+  font-size: 16px;
+}

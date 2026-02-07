@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar color="primary" class="ion-text-center">
+    <ion-title>BuscoDato</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-title class="ion-margin" style="text-align: center;">Registro</ion-title>
+
+  <form [formGroup]="registerForm" (ngSubmit)="register()">
+
+    <ion-input label="Nombre" label-placement="floating" type="text" formControlName="nombre" errorText="Ingresa un nombre"></ion-input>
+
+    <ion-input label="Email" label-placement="floating" type="email" formControlName="email" errorText="Ingresa un correo válido"></ion-input>
+
+    <ion-input label="Telefono" label-placement="floating" type="tel" formControlName="telefono" errorText="Ingresa un telefono válido"></ion-input>
+
+    <ion-input label="Direccion" [debounce]="300" (ionInput)="onSearchChange($event)" (ionBlur)="closeSuggestions()" label-placement="floating" type="text" formControlName="direccion" errorText="Ingresa una dirección válida"></ion-input>
+    <!-- <ion-list *ngIf="suggestions.length > 0">
+      <ion-item button *ngFor="let suggestion of suggestions" (click)="selectSuggestion(suggestion)">
+        {{ suggestion.place_name }}
+      </ion-item>
+    </ion-list> -->
+
+    <ion-input label="Contraseña" label-placement="floating" type="password" formControlName="password" errorText="La contraseña debe tener al menos 6 caracteres"></ion-input>
+
+    <ion-input label="Confirmar contrseña" labelPlacement="floating" type="password" formControlName="confirmPassword" errorText="Las contraseñas no coinciden."></ion-input>
+
+    <ion-button expand="full" type="submit" [disabled]="registerForm.invalid || isLoading" color="warning">
+      <ion-spinner *ngIf="isLoading"></ion-spinner>
+      <span *ngIf="!isLoading">Registrar</span>
+    </ion-button>
+
+    
+
+    <ion-button (click)="volver()" expand="block" fill="clear" shape="round" color="danger">
+      Volver
+    </ion-button>
+
+  </form>
+</ion-content>

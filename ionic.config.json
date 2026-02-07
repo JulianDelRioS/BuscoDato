@@ -1,0 +1,7 @@
+{
+  "name": "BuscoDato",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

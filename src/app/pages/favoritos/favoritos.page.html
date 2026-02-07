@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Mis Favoritos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Search Bar -->
+  <div class="ion-padding-horizontal ion-padding-top">
+    <ion-searchbar placeholder="Buscar en favoritos..." class="custom-searchbar"></ion-searchbar>
+  </div>
+
+  <!-- Favoritos List -->
+  <div class="providers-list ion-padding-horizontal">
+    <!-- Mensaje cuando no hay favoritos -->
+    <div *ngIf="trabajadores.length === 0" class="no-favorites">
+      <ion-icon name="heart-outline" class="no-favorites-icon"></ion-icon>
+      <h3>No tienes favoritos aún</h3>
+      <p>Los trabajadores que marques como favoritos aparecerán aquí</p>
+    </div>
+
+    <!-- Lista de favoritos -->
+    <ion-card class="provider-card" *ngFor="let trabajador of trabajadores" (click)="navigate(trabajador.id_trabajador)" [button]="true">
+      <ion-card-content>
+        <div class="provider-info">
+          <div class="provider-avatar">
+            <ion-icon name="person"></ion-icon>
+          </div>
+          <div class="provider-details">
+            <h3>{{ trabajador.nombre || 'Trabajador #' + trabajador.id_trabajador }}</h3>
+            <div class="rating">
+              <ng-container *ngFor="let i of [1, 2, 3, 4, 5]">
+                <ion-icon name="star" *ngIf="i <= trabajador.calificacion" class="filled"></ion-icon>
+                <ion-icon name="star-half" *ngIf="i - 0.5 == trabajador.calificacion" class="filled"></ion-icon>
+                <ion-icon name="star-outline" *ngIf="i > trabajador.calificacion && i - 0.5 != trabajador.calificacion"></ion-icon>
+              </ng-container>
+              <span>{{ trabajador.calificacion }}</span>
+            </div>
+            <p>10m</p>
+          </div>
+          <div class="provider-price">
+            <span>${{ trabajador.precio_hora }}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

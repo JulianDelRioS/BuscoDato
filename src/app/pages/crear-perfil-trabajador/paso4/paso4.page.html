@@ -1,0 +1,105 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button (click)="goBack()" defaultHref="/nuevo-perfil/paso3"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear Perfil Trabajador</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="paso4-content">
+  <div class="container">
+    <!-- Barra de progreso -->
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 100%;"></div>
+      </div>
+      <div class="step-indicator">Paso 4 de 4</div>
+    </div>
+
+    <!-- Título -->
+    <div class="page-title">
+      <h2>Confirma tu información</h2>
+    </div>
+
+    <!-- Información del perfil -->
+    <ion-card class="profile-card">
+      <ion-card-content>
+        <div class="user-info">
+          <div class="user-avatar">
+            <ion-icon [name]="profile.categorias[0].icono"></ion-icon>
+          </div>
+          <div class="user-details">
+            <h3 class="user-name">{{ profile.nombre }}</h3>
+            <p class="user-category">{{ profile.categorias[0].nombre }}</p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Información de contacto y servicio -->
+    <ion-card class="contact-card">
+      <ion-card-content>
+        <div class="contact-info">
+          <div class="contact-item">
+            <ion-icon name="logo-whatsapp" class="contact-icon"></ion-icon>
+            <span>{{ profile.whatsapp }}</span>
+          </div>
+
+          <div class="contact-item">
+            <ion-icon name="mail" class="contact-icon"></ion-icon>
+            <span>{{ profile.email }}</span>
+          </div>
+          
+          <div class="contact-item">
+            <ion-icon name="cash" class="contact-icon"></ion-icon>
+            <span>${{ profile.precio_hora | number:'1.0-0' }} / hora</span>
+          </div>
+          
+          <div class="contact-item">
+            <ion-icon name="location" class="contact-icon"></ion-icon>
+            <span>{{ profile.ubicacion }} (Radio: {{ profile.radio_atencion_km }}km)</span>
+          </div>
+          
+          <div class="contact-item">
+            <ion-icon name="time" class="contact-icon"></ion-icon>
+            <span>{{ profile.disponibilidad }}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Descripción -->
+    <div class="description-section">
+      <ion-label class="section-label">Descripción</ion-label>
+      <div class="description-box">
+        <p>{{ profile.descripcion }}</p>
+      </div>
+    </div>
+
+
+
+    <!-- Botones de acción -->
+    <div class="action-buttons">
+      <ion-button 
+        expand="block" 
+        size="large" 
+        color="warning"
+        (click)="createProfile()"
+        [disabled]="isCreatingProfile">
+        <ion-spinner *ngIf="isCreatingProfile" name="crescent"></ion-spinner>
+        <span *ngIf="!isCreatingProfile">Crear Perfil de Trabajador</span>
+      </ion-button>
+      
+      <ion-button 
+        expand="block" 
+        size="large" 
+        fill="outline" 
+        color="medium"
+        (click)="goBack()"
+        [disabled]="isCreatingProfile">
+        Atrás
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

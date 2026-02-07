@@ -1,0 +1,245 @@
+/* reviews.page.scss */
+
+.reviews-container {
+    padding: 16px;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+  }
+  
+  /* Resumen de calificaciones */
+  .reviews-summary {
+    background-color: #FFF9E0;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .overall-rating {
+    font-size: 36px;
+    font-weight: bold;
+    color: #E6B800;
+    margin-bottom: 5px;
+  }
+  
+  .rating-stars {
+    font-size: 20px;
+    color: #ffb400;
+    margin-bottom: 5px;
+  }
+  
+  .total-reviews {
+    color: #666;
+    font-size: 14px;
+  }
+  
+  /* Distribución de calificaciones */
+  .rating-breakdown {
+    background-color: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+  
+  .rating-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+  
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  .rating-label {
+    width: 50px;
+    color: #666;
+    font-weight: 500;
+  }
+  
+  .rating-bar {
+    flex: 1;
+    height: 8px;
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    margin: 0 12px;
+    overflow: hidden;
+  }
+  
+  .rating-fill {
+    height: 100%;
+    background-color: #FFD700;
+    transition: width 0.3s ease;
+  }
+  
+  .rating-count {
+    width: 35px;
+    text-align: right;
+    color: #666;
+    font-weight: 500;
+  }
+  
+  /* Filtros de reseñas */
+  .reviews-filter {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  
+  ion-chip {
+    --background: #f1f3f4;
+    --color: #666;
+    font-size: 12px;
+    height: 32px;
+    min-width: fit-content;
+    white-space: nowrap;
+  
+    &.chip-active {
+      --background: #FFD700;
+      --color: #333;
+      font-weight: 500;
+    }
+  }
+  
+  /* Lista de reseñas */
+  .reviews-list {
+    .review-card {
+      margin-bottom: 12px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      border: 1px solid #f0f0f0;
+    }
+  
+    ion-card-content {
+      padding: 16px;
+    }
+  }
+  
+  /* Header de la reseña */
+  .review-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  
+  .reviewer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin-right: 12px;
+  }
+  
+  .reviewer-info {
+    flex: 1;
+  }
+  
+  .reviewer-name {
+    font-weight: 600;
+    margin-bottom: 2px;
+    color: #333;
+  }
+  
+  .review-date {
+    color: #999;
+    font-size: 12px;
+  }
+  
+  /* Calificación */
+  .review-rating {
+    color: #ffb400;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  
+  /* Texto de la reseña */
+  .review-text {
+    color: #333;
+    line-height: 1.5;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  
+  /* Sección de útil */
+  .helpful-section {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  ion-button.helpful-active {
+    --color: #FFD700;
+  }
+  
+  .service-type {
+    color: #999;
+    font-size: 12px;
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 320px) {
+    .reviews-container {
+      padding: 12px;
+    }
+    
+    .overall-rating {
+      font-size: 32px;
+    }
+    
+    .rating-stars {
+      font-size: 18px;
+    }
+  }
+  
+  /* Animaciones */
+  .review-card {
+    animation: slideInUp 0.3s ease-out;
+  }
+  
+  @keyframes slideInUp {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  /* Scroll suave para filtros */
+  .reviews-filter {
+    scroll-behavior: smooth;
+  }
+  
+  /* Estados de loading */
+  .loading-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+  }
+  
+  @keyframes loading {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }

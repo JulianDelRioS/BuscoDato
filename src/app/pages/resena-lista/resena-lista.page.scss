@@ -1,0 +1,32 @@
+ion-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  text-align: center;
+}
+
+.success-checkmark {
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.check-icon {
+  font-size: 48px;
+  color: green;
+}
+
+.mensaje-secundario {
+  margin: 0 16px;
+  font-size: 14px;
+  color: #555;
+}
+
+.perfil-card {
+  padding: 16px;
+  box-shadow: none;
+  border: none;
+  background: transparent;
+}
+
+

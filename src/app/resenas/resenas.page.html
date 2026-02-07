@@ -1,0 +1,80 @@
+<!-- reviews.page.html -->
+<ion-header [translucent]="true">
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" fill="clear" color="dark">
+        <ion-icon name="arrow-back" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title color="dark">Reseñas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="reviews-container">
+    
+    <!-- Resumen de calificaciones -->
+    <div class="reviews-summary">
+      <div class="overall-rating">{{ overallRating }}</div>
+      <div class="rating-stars">{{ getOverallStars() }}</div>
+      <div class="total-reviews">Basado en {{ totalReviews }} reseñas</div>
+    </div>
+
+    <!-- Distribución de calificaciones -->
+    <div class="rating-breakdown">
+      <div class="rating-row" *ngFor="let rating of ratingBreakdown">
+        <div class="rating-label">{{ rating.stars }} ★</div>
+        <div class="rating-bar">
+          <div class="rating-fill" [style.width.%]="rating.percentage"></div>
+        </div>
+        <div class="rating-count">{{ rating.count }}</div>
+      </div>
+    </div>
+
+    <!-- Filtros de reseñas -->
+    <div class="reviews-filter">
+      <ion-chip 
+        *ngFor="let filter of filters" 
+        [class.chip-active]="activeFilter === filter"
+        (click)="selectFilter(filter)">
+        <ion-label>{{ filter }}</ion-label>
+      </ion-chip>
+    </div>
+
+    <!-- Lista de reseñas -->
+    <div class="reviews-list">
+      <ion-card *ngFor="let review of filteredReviews" class="review-card">
+        <ion-card-content>
+          <!-- Header de la reseña -->
+          <div class="review-header">
+            <div class="reviewer-avatar">{{ getAvatar(review) }}</div>
+            <div class="reviewer-info">
+              <div class="reviewer-name">{{ review.nombre_usuario }}</div>
+              <div class="review-date">{{ getFormattedDate(review.fecha_resena) }}</div>
+            </div>
+          </div>
+
+          <!-- Calificación -->
+          <div class="review-rating">{{ getStars(review.calificacion || 0) }}</div>
+
+          <!-- Texto de la reseña -->
+          <div class="review-text">{{ review.comentario }}</div>
+
+          <!-- Sección de útil -->
+          <div class="helpful-section">
+            <ion-button 
+              fill="clear" 
+              size="small" 
+              [class.helpful-active]="review.isHelpful"
+              (click)="toggleHelpful(review)">
+              <ion-icon name="thumbs-up" slot="start"></ion-icon>
+              Útil ({{ review.helpfulCount || 0 }})
+            </ion-button>
+            <div class="service-type">Servicio: {{ review.serviceType }}</div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+  </div>
+</ion-content>
